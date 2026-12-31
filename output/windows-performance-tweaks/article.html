@@ -108,7 +108,54 @@
     <li style="margin-bottom:6px;">في نافذة PowerShell التي ستفتح، الصق الأمر التالي واضغط <strong>Enter</strong>:</li>
   </ol>
 
-  <pre dir="ltr" style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:12px 0 18px 0;text-align:left;"><code>Set-ExecutionPolicy Unrestricted -Scope CurrentUser -Force; ls -Recurse *.ps1 | Unblock-File; .\WinDebloatTools.ps1</code></pre>
+  <div class="st-code-box" style="margin:14px 0 20px 0;border-radius:12px;overflow:hidden;border:1px solid #1e293b;background:#0f172a;box-shadow:0 4px 14px rgba(15,23,42,0.14);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#1e293b;border-bottom:1px solid #334155;gap:10px;">
+      <span dir="ltr" style="font-family:monospace;font-size:12px;font-weight:700;color:#94a3b8;">PowerShell (Administrator)</span>
+      <button type="button" id="stCopyPsBtn" onclick="window.stCopyPsCmd(this)" aria-label="نسخ أمر PowerShell" style="background:#0062CC;color:#ffffff;border:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;transition:background 0.2s ease;">
+        <i class="fa-regular fa-copy"></i> <span>نسخ الأمر</span>
+      </button>
+    </div>
+    <pre dir="ltr" style="background:#0f172a;color:#e2e8f0;padding:14px 16px;margin:0;overflow-x:auto;font-size:13.5px;line-height:1.65;text-align:left;"><code id="stPsCmdText">Set-ExecutionPolicy Unrestricted -Scope CurrentUser -Force; ls -Recurse *.ps1 | Unblock-File; .\WinDebloatTools.ps1</code></pre>
+  </div>
+  <script>
+    window.stCopyPsCmd = function(btn) {
+      var el = document.getElementById('stPsCmdText');
+      if (!el) return;
+      var txt = (el.textContent || el.innerText || '').trim();
+      function showDone() {
+        var orig = btn.innerHTML;
+        btn.style.background = '#15803d';
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>تم النسخ بنجاح!</span>';
+        setTimeout(function() {
+          btn.style.background = '#0062CC';
+          btn.innerHTML = orig;
+        }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(showDone).catch(function() {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { document.execCommand('copy'); showDone(); } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); showDone(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    };
+  </script>
 
   <ol start="4" style="margin:0 0 16px 0;padding-inline-start:22px;color:#334155;">
     <li style="margin-bottom:6px;">ستفتح واجهة <strong>System Tweaks</strong> الرسومية. للمبتدئين، نكتفي بالضغط على زر <strong>Apply Tweaks</strong> فقط دون العبث بالخيارات الجانبية المتقدمة، كما تتوفر ميزة <strong>Undo Tweaks</strong> إذا رغبت في التراجع لاحقاً.</li>
