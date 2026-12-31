@@ -1,0 +1,185 @@
+<article class="st-tech-article" dir="rtl" lang="ar-DZ" style="max-width:960px;margin:0 auto;color:#1e293b;line-height:1.9;font-size:16px;">
+
+  <p style="margin:0 0 18px 0;color:#334155;">
+    إذا كنت تعاني من <strong>بطء جهاز الكمبيوتر</strong> أو تأخر فتح البرامج والألعاب رغم عدم تشغيل تطبيقات ثقيلة، فالسبب غالباً يعود إلى عشرات العمليات الخلفية وخدمات جمع البيانات (Telemetry) والتطبيقات المثبتة مسبقاً في نظامي <strong>ويندوز 10 وويندوز 11</strong>. في هذا الدليل العملي المفصّل من <strong>Smart Tech Dz</strong>، نشرح لك طريقة مجربة ومجانية 100% لتسريع الكمبيوتر وتخفيض استهلاك الذاكرة العشوائية (RAM) والعمليات الخلفية بنحو <strong>50%</strong> باستخدام ثلاث أدوات رسمية ومفتوحة المصدر.
+  </p>
+
+  <div role="note" style="margin:18px 0 24px 0;padding:14px 18px;background:#eff6ff;border:1px solid #bfdbfe;border-right:4px solid #0062CC;border-radius:10px;font-size:14.5px;color:#1e293b;">
+    <strong>تنبيه مهم قبل البدء:</strong> جميع الأدوات المشروحة في هذا المقال مجانية وموثوقة (رسمية أو مفتوحة المصدر على GitHub). يُنصح دائماً بإنشاء <strong>نقطة استعادة للنظام (System Restore Point)</strong> قبل تعديل إعدادات ويندوز، والالتزام بالخيارات الموضحة فقط دون تعديل الإعدادات المتقدمة التي لا تعرف وظيفتها.
+  </div>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    1. قياس أداء الجهاز قبل التعديل (مدير المهام Task Manager)
+  </h2>
+  <p style="margin:0 0 14px 0;color:#334155;">
+    قبل تطبيق أي تحسينات، افتح <strong>مدير المهام (Task Manager)</strong> عبر النقر بزر الفأرة الأيمن على شريط المهام أو الضغط على <code>Ctrl + Shift + Esc</code>، ثم انتقل إلى تبويب <strong>الأداء (Performance)</strong> لتسجيل الأرقام الحالية ومقارنتها بعد الانتهاء. كما يظهر في تجربتنا العملية قبل التحسين، كان الجهاز يستهلك <strong>55% من الذاكرة العشوائية</strong> مع تشغيل <strong>143 عملية خلفية (Processus)</strong> وأكثر من <strong>101,900 مؤشر نظام (Handles)</strong> رغم عدم فتح برامج ثقيلة.
+  </p>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_01_BEFORE_TASK_MANAGER_WEBP_URL" alt="استهلاك موارد الكمبيوتر في مدير المهام قبل تطبيق تحسينات ويندوز: 143 عملية و55% من الرام" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">أداء الجهاز قبل التحسين: 143 عملية خلفية، 2667 خيط معالجة، و55% استهلاك للذاكرة العشوائية.</figcaption>
+  </figure>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    2. الأدوات الثلاث المجانية المستخدمة في التحسين (روابط رسمية)
+  </h2>
+  <p style="margin:0 0 12px 0;color:#334155;">
+    لتجنب أي ملفات معدّلة أو غير آمنة، حمّل الأدوات الثلاث مباشرةً من مواقعها ومستودعاتها الرسمية:
+  </p>
+  <ul style="margin:0 0 20px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:8px;"><strong>O&amp;O ShutUp10++:</strong> أداة مجانية محمولة (لا تحتاج تثبيتاً) لتعطيل التتبع وإعلانات ويندوز من <a href="https://www.oo-software.com/en/shutup10" rel="noopener noreferrer nofollow" target="_blank" style="color:#0062CC;font-weight:700;">الموقع الرسمي لشركة O&amp;O Software</a>.</li>
+    <li style="margin-bottom:8px;"><strong>Optimizer:</strong> أداة مفتوحة المصدر لضبط خدمات ويندوز 10 و11 وتحسين الشبكة والأداء من <a href="https://github.com/hellzerg/optimizer/releases" rel="noopener noreferrer nofollow" target="_blank" style="color:#0062CC;font-weight:700;">المستودع الرسمي على GitHub</a>.</li>
+    <li style="margin-bottom:8px;"><strong>Win-Debloat-Tools:</strong> أداة PowerShell مفتوحة المصدر لإزالة التطبيقات المثبتة مسبقاً (Bloatware) وتنظيف النظام من <a href="https://github.com/LeDragoX/Win-Debloat-Tools" rel="noopener noreferrer nofollow" target="_blank" style="color:#0062CC;font-weight:700;">صفحة المشروع الرسمية على GitHub</a>.</li>
+  </ul>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    3. الخطوة الأولى: ضبط الخصوصية وإيقاف التتبع عبر O&amp;O ShutUp10++
+  </h2>
+  <p style="margin:0 0 14px 0;color:#334155;">
+    تستهلك خدمات التتبع والاقتراحات في قائمة ابدأ والإعدادات جزءاً معتبراً من المعالج والشبكة في الخلفية. بعد تشغيل أداة <strong>O&amp;O ShutUp10++</strong> كمسؤول (Run as Administrator):
+  </p>
+  <ol style="margin:0 0 16px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:6px;">فعّل خيارات تعطيل المعرّف الإعلاني (<em>Disable and reset Advertising ID</em>) ومنع إرسال بيانات الكتابة.</li>
+    <li style="margin-bottom:6px;">عطّل الاقتراحات والإعلانات في قائمة ابدأ (<em>Disable suggestions in Start</em>) والنصائح داخل تطبيق الإعدادات.</li>
+    <li style="margin-bottom:6px;">يمكنك ببساطة اختيار <strong>Actions &larr; Apply only recommended settings</strong> لتطبيق الإعدادات الموصى بها بأمان تام دون تعطيل وظائف أساسية.</li>
+  </ol>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_02_OO_SHUTUP10_SETTINGS_WEBP_URL" alt="إعدادات الخصوصية الموصى بها في أداة O&O ShutUp10++ لتعطيل التتبع في ويندوز" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">واجهة O&amp;O ShutUp10++: تفعيل خيارات الخصوصية الخضراء الموصى بها لإيقاف التتبع والإعلانات الخلفية.</figcaption>
+  </figure>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    4. الخطوة الثانية: تحسين خدمات النظام عبر أداة Optimizer
+  </h2>
+  <p style="margin:0 0 14px 0;color:#334155;">
+    شغّل أداة <strong>Optimizer</strong> كمسؤول وانتظر بضع ثوانٍ حتى تفحص مواصفات جهازك وإصدار النظام. ستجد تبويبين رئيسيين يهمّان تسريع الجهاز:
+  </p>
+
+  <h3 style="font-size:18px;font-weight:800;color:#0f172a;margin:18px 0 8px 0;">أ) تبويب General (الإعدادات العامة)</h3>
+  <ul style="margin:0 0 16px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:6px;">فعّل <strong>Optimize Network</strong> لتحسين استجابة الشبكة، و<strong>Disable Fax Service</strong> و<strong>Disable Sticky Keys</strong>.</li>
+    <li style="margin-bottom:6px;">فعّل <strong>Disable Superfetch</strong> (خاصةً إذا كان لديك قرص <strong>SSD</strong>) لتقليل القراءة والكتابة غير الضرورية.</li>
+    <li style="margin-bottom:6px;">عطّل خدمات التتبع في البرامج المثبتة: <em>Office Telemetry</em> و<em>Chrome / Firefox / NVIDIA / Visual Studio Telemetry</em>.</li>
+    <li style="margin-bottom:6px;"><strong>ملاحظة هامة حول الطابعة:</strong> خيار <code>Disable Print Service</code> يُعطّل خدمة الطباعة تماماً؛ <strong>لا تفعّله إذا كنت تستخدم طابعة</strong> أو تطبع ملفات PDF من حاسوبك. كذلك يُفضّل إبقاء <code>SmartScreen</code> مفعّلاً لحماية أفضل أثناء تصفح الإنترنت.</li>
+  </ul>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_03_OPTIMIZER_GENERAL_TAB_WEBP_URL" alt="إعدادات تبويب General في أداة Optimizer لتحسين الشبكة وتعطيل خدمات التتبع في ويندوز" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">تبويب General في أداة Optimizer: تعطيل Telemetry وSuperfetch والخدمات غير المستخدمة مع إبقاء خدمة الطباعة حسب حاجتك.</figcaption>
+  </figure>
+
+  <h3 style="font-size:18px;font-weight:800;color:#0f172a;margin:18px 0 8px 0;">ب) تبويب Windows 11 (أو Windows 10 حسب نظامك)</h3>
+  <p style="margin:0 0 12px 0;color:#334155;">
+    انتقل إلى تبويب إصدار نظامك في الأعلى واضبط الخيارات الأكثر تأثيراً على سلاسة الواجهة واستهلاك الذاكرة:
+  </p>
+  <ul style="margin:0 0 16px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:6px;">تعطيل الأدوات المصغرة والدردشة والأخبار: <strong>Disable Widgets</strong> و<strong>Disable Chat</strong> و<strong>Disable News &amp; Interests</strong> و<strong>Disable Start Menu Ads</strong>.</li>
+    <li style="margin-bottom:6px;">تعطيل <strong>Disable Telemetry Services</strong> و<strong>Disable Cortana</strong> و<strong>Disable Edge Telemetry / Discover</strong>.</li>
+    <li style="margin-bottom:6px;">إذا لم تكن تستخدم ألعاب Xbox أو التسجيل المدمج، يمكنك تعطيل <strong>Disable Xbox Live</strong> و<strong>Disable Game Bar</strong> و<strong>Disable CoPilot AI</strong>.</li>
+    <li style="margin-bottom:6px;"><em>توصية أمنية:</em> يُنصح بعدم تعطيل التحديثات الأمنية لنظام ويندوز لفترة طويلة حتى يبقى جهازك محمياً من الثغرات.</li>
+  </ul>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_04_OPTIMIZER_WINDOWS11_TAB_WEBP_URL" alt="إعدادات تبويب Windows 11 في أداة Optimizer لتعطيل Widgets وTelemetry وCoPilot" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">تبويب Windows 11 في Optimizer: إيقاف الميزات الثقيلة في الخلفية مثل Widgets وCortana وEdge Telemetry.</figcaption>
+  </figure>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    5. الخطوة الثالثة: إزالة التطبيقات الزائدة وتنظيف النظام عبر Win-Debloat-Tools
+  </h2>
+  <p style="margin:0 0 12px 0;color:#334155;">
+    تُعدّ أداة <strong>Win-Debloat-Tools</strong> المرحلة الأهم لتخفيف النظام؛ فهي تُنشئ تلقائياً نقطة استعادة للنظام (Backup)، وتفحص الجهاز من البرمجيات الإعلانية عبر <em>Malwarebytes AdwCleaner</em>، وتُزيل تطبيقات Bloatware غير الضرورية. اتبع الخطوات التالية بدقة:
+  </p>
+  <ol style="margin:0 0 14px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:6px;">فك الضغط عن مجلد <code>Win-Debloat-Tools-main</code> وافتحه.</li>
+    <li style="margin-bottom:6px;">انقر بزر الفأرة الأيمن على ملف <code>OpenTerminalHere.cmd</code> واختر <strong>تشغيل كمسؤول (Run as administrator)</strong>.</li>
+    <li style="margin-bottom:6px;">في نافذة PowerShell التي ستفتح، الصق الأمر التالي واضغط <strong>Enter</strong>:</li>
+  </ol>
+
+  <pre dir="ltr" style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:12px 0 18px 0;text-align:left;"><code>Set-ExecutionPolicy Unrestricted -Scope CurrentUser -Force; ls -Recurse *.ps1 | Unblock-File; .\WinDebloatTools.ps1</code></pre>
+
+  <ol start="4" style="margin:0 0 16px 0;padding-inline-start:22px;color:#334155;">
+    <li style="margin-bottom:6px;">ستفتح واجهة <strong>System Tweaks</strong> الرسومية. للمبتدئين، نكتفي بالضغط على زر <strong>Apply Tweaks</strong> فقط دون العبث بالخيارات الجانبية المتقدمة، كما تتوفر ميزة <strong>Undo Tweaks</strong> إذا رغبت في التراجع لاحقاً.</li>
+    <li style="margin-bottom:6px;">اترك الأداة تعمل لمدة تتراوح بين <strong>10 إلى 15 دقيقة</strong> (حسب سرعة جهازك) حتى تظهر رسالة <strong>Process Completed</strong>، ثم أعد تشغيل الكمبيوتر.</li>
+  </ol>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_05_WIN_DEBLOAT_TOOLS_GUI_WEBP_URL" alt="واجهة أداة Win-Debloat-Tools وزر Apply Tweaks لتنظيف وتسريع ويندوز 11 و10" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">الواجهة الرسومية لأداة Win-Debloat-Tools: اضغط على Apply Tweaks لتطبيق التحسينات تلقائياً مع إنشاء نقطة استعادة.</figcaption>
+  </figure>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    6. النتيجة العملية بعد إعادة التشغيل (مقارنة بالأرقام)
+  </h2>
+  <p style="margin:0 0 14px 0;color:#334155;">
+    بعد إعادة تشغيل الجهاز وفتح <strong>مدير المهام (Task Manager)</strong> مجدداً، يظهر الفرق بوضوح كبير في استهلاك الموارد والعمليات الخلفية:
+  </p>
+
+  <div style="overflow-x:auto;margin:16px 0 22px 0;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+      <thead>
+        <tr style="background:#f8fafc;color:#0f172a;">
+          <th style="padding:12px;border:1px solid #e2e8f0;text-align:right;">المؤشر في مدير المهام</th>
+          <th style="padding:12px;border:1px solid #e2e8f0;text-align:center;">قبل التحسين</th>
+          <th style="padding:12px;border:1px solid #e2e8f0;text-align:center;">بعد التحسين وإعادة التشغيل</th>
+          <th style="padding:12px;border:1px solid #e2e8f0;text-align:center;">نسبة التحسّن</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;font-weight:700;">عدد العمليات (Processes)</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;">143 عملية</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;color:#0062CC;font-weight:700;">72 عملية</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;font-weight:700;">تخفيض ~50%</td>
+        </tr>
+        <tr style="background:#f8fafc;">
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;font-weight:700;">خيوط المعالجة (Threads)</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;">2,667</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;color:#0062CC;font-weight:700;">1,394</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;font-weight:700;">تخفيض ~48%</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;font-weight:700;">مؤشرات النظام (Handles)</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;">101,931</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;color:#0062CC;font-weight:700;">35,542</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;font-weight:700;">تخفيض ~65%</td>
+        </tr>
+        <tr style="background:#f8fafc;">
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;font-weight:700;">استهلاك المعالج في الخمول (CPU)</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;">5%</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;color:#0062CC;font-weight:700;">1%</td>
+          <td style="padding:10px 12px;border:1px solid #e2e8f0;text-align:center;font-weight:700;">استقرار أعلى</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure style="margin:18px auto 24px auto;max-width:860px;text-align:center;">
+    <img src="UPLOAD_06_AFTER_TASK_MANAGER_RESULTS_WEBP_URL" alt="نتيجة تسريع ويندوز في مدير المهام بعد التحسين: انخفاض العمليات إلى 72 عملية واستقرار المعالج عند 1%" width="898" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;"/>
+    <figcaption style="font-size:13px;color:#475569;margin-top:8px;">النتيجة بعد إعادة التشغيل: انخفاض عدد العمليات الخلفية من 143 إلى 72 عملية فقط واستقرار المعالج عند 1%.</figcaption>
+  </figure>
+
+  <h2 style="font-size:22px;font-weight:800;color:#0f172a;margin:28px 0 12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:8px;">
+    أسئلة شائعة حول تسريع ويندوز 10 و11
+  </h2>
+  <div class="st-faq">
+    <details>
+      <summary>هل هذه الأدوات آمنة ولا تحذف ملفاتي الشخصية؟</summary>
+      <p>نعم، الأدوات الثلاث لا تمس ملفاتك الشخصية أو صورك أو مستنداتك، بل تعدّل خدمات النظام الخلفية والتطبيقات الزائدة فقط. كما تنشئ أداة Win-Debloat-Tools نقطة استعادة تلقائية للنظام للرجوع إليها عند الحاجة.</p>
+    </details>
+    <details>
+      <summary>ماذا أفعل إذا توقفت الطابعة عن العمل بعد التحسين؟</summary>
+      <p>افتح أداة Optimizer، ثم من تبويب General أوقف خيار <code>Disable Print Service</code> وأعد تشغيل الكمبيوتر، وستعود خدمة الطباعة (Print Spooler) للعمل فوراً.</p>
+    </details>
+    <details>
+      <summary>هل تعمل هذه الطريقة على ويندوز 10 وويندوز 11 معاً؟</summary>
+      <p>نعم، جميع الأدوات المذكورة (O&amp;O ShutUp10++ وOptimizer وWin-Debloat-Tools) تدعم كلاً من ويندوز 10 وويندوز 11، وتتعرف أداة Optimizer تلقائياً على إصدار نظامك وتُظهر التبويب المناسب له.</p>
+    </details>
+    <details>
+      <summary>كيف أتراجع عن تعديلات Win-Debloat-Tools إذا أردت؟</summary>
+      <p>يمكنك فتح نفس الواجهة الرسومية للأداة والضغط على زر <strong>Undo Tweaks</strong>، أو استخدام نقطة استعادة النظام (System Restore) التي أنشأتها الأداة تلقائياً قبل بدء التعديل.</p>
+    </details>
+  </div>
+
+</article>
